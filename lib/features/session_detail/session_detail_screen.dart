@@ -22,14 +22,24 @@ class SessionDetailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Póster de la película (solo en la ficha de sesión)
               Container(
-                height: 140,
+                height: 180,
+                width: double.infinity,
+                clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                alignment: Alignment.center,
-                child: const Text('Póster'),
+                child: Image.asset(
+                  movie.posterAsset,
+                  fit: BoxFit.cover,
+                  semanticLabel: 'Póster de ${movie.title}',
+                  errorBuilder: (_, __, ___) => Container(
+                    color: Colors.grey.shade300,
+                    alignment: Alignment.center,
+                    child: const Icon(Icons.movie, size: 48),
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               Text('PELÍCULA', style: Theme.of(context).textTheme.labelLarge),
@@ -46,12 +56,15 @@ class SessionDetailScreen extends StatelessWidget {
                           Row(
                             children: [
                               Text(s.time,
-                                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold)),
                               const SizedBox(width: 12),
                               if (s.subtitled)
-                                const AccessibleChip(
+                                AccessibleChip(
                                   icon: Icons.closed_caption,
-                                  label: 'Subtitulada (español)',
+                                  label:
+                                      'Subtitulada (${s.subtitleLanguage})',
                                 ),
                             ],
                           ),

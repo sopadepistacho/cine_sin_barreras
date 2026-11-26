@@ -59,15 +59,16 @@ class _BillboardScreenState extends State<BillboardScreen> {
                   child: IconButton.filledTonal(
                     icon: const Icon(Icons.filter_alt),
                     tooltip: 'Filtrar por subtitulado',
-                    onPressed: () => setState(() => _onlySubtitled = !_onlySubtitled),
+                    onPressed: () =>
+                        setState(() => _onlySubtitled = !_onlySubtitled),
                   ),
                 ),
               ],
             ),
           ),
           if (_onlySubtitled)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12),
               child: AccessibleChip(
                 icon: Icons.closed_caption,
                 label: 'Solo sesiones con subtítulos',
@@ -80,15 +81,24 @@ class _BillboardScreenState extends State<BillboardScreen> {
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 0.72,
+                childAspectRatio: 0.55,
               ),
               itemCount: movies.length,
               itemBuilder: (context, i) {
                 final m = movies[i];
                 final sessions = _repo.getSessionsFor(m.id);
                 final hasSubs = sessions.any((s) => s.subtitled);
+                final hasAD = sessions.any((s) => s.audioDescription);
+                final hasLoop = sessions.any((s) => s.magneticLoop);
+                final has3D = sessions.any((s) => s.format == '3D');
+                final hasGlasses = sessions.any((s) => s.glassesProvided);
+
                 return Semantics(
-                  label: '${m.title}${hasSubs ? ", con subtítulos" : ""}',
+                  label: '${m.title}'
+                      '${hasSubs ? ", con subtítulos" : ""}'
+                      '${hasAD ? ", con audiodescripción" : ""}'
+                      '${hasLoop ? ", con bucle magnético" : ""}'
+                      '${has3D ? ", en 3D" : ""}',
                   button: true,
                   child: Card(
                     clipBehavior: Clip.antiAlias,
@@ -98,28 +108,63 @@ class _BillboardScreenState extends State<BillboardScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Expanded(
+                            flex: 4,
                             child: Container(
                               color: Colors.grey.shade300,
                               alignment: Alignment.center,
                               child: const Icon(Icons.movie, size: 48),
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(m.title,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontWeight: FontWeight.bold)),
-                                const SizedBox(height: 4),
-                                if (hasSubs)
-                                  const AccessibleChip(
-                                    icon: Icons.closed_caption,
-                                    label: 'CC',
-                                  ),
-                              ],
+                          Expanded(
+                            flex: 5,
+                            child: Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      m.title,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Wrap(
+                                      spacing: 4,
+                                      runSpacing: 4,
+                                      children: [
+                                        if (hasSubs)
+                                          const AccessibleChip(
+                                            icon: Icons.closed_caption,
+                                            label: 'CC',
+                                          ),
+                                        if (hasAD)
+                                          const AccessibleChip(
+                                            icon: Icons.hearing,
+                                            label: 'AD',
+                                          ),
+                                        if (hasLoop)
+                                          const AccessibleChip(
+                                            icon: Icons.settings_input_antenna,
+                                            label: 'Bucle',
+                                          ),
+                                        if (has3D)
+                                          const AccessibleChip(
+                                            icon: Icons.threed_rotation,
+                                            label: '3D',
+                                          ),
+                                        if (hasGlasses)
+                                          const AccessibleChip(
+                                            icon: Icons.visibility,
+                                            label: 'Gafas',
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ],
