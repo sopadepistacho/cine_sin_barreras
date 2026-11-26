@@ -20,17 +20,15 @@ class _ConfirmationScreenState extends State<ConfirmationScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      // Bloquea el "atrás" para que no se vuelva al checkout tras pagar
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        // Si el usuario intenta volver atrás, lo llevamos al inicio
         context.go('/');
       },
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Confirmación'),
-          automaticallyImplyLeading: false, // sin flecha de volver
+          automaticallyImplyLeading: false,
         ),
         body: SafeArea(
           child: Padding(

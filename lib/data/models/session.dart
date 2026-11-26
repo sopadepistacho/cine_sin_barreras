@@ -6,7 +6,7 @@ class Session {
   final String subtitleLanguage;
   final bool audioDescription;
   final bool magneticLoop;
-  final String format; // 2D / 3D
+  final String format; 
   final bool glassesProvided;
   const Session({
     required this.id,

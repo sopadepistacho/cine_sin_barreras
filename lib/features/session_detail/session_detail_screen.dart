@@ -22,7 +22,6 @@ class SessionDetailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Póster de la película (solo en la ficha de sesión)
               Container(
                 height: 180,
                 width: double.infinity,
