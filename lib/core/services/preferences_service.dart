@@ -59,7 +59,7 @@ class PreferencesService extends ChangeNotifier {
   }
 
   Future<void> setFontScale(double value) async {
-    _fontScale = value.clamp(1.0, 2.0);
+    _fontScale = value < 1.0 ? 1.0 : value;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setDouble(_kFontScale, _fontScale);
     notifyListeners();

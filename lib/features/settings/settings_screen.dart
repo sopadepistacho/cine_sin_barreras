@@ -75,7 +75,7 @@ class SettingsScreen extends StatelessWidget {
 
             const Divider(height: 32),
 
-            // Tamaño de fuente (RNF-A05 + RNF-A08)
+            // Tamaño de fuente (RNF-A05 + RNF-A08) — sin límite superior
             const Text(
               'TAMAÑO DE FUENTE',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -83,6 +83,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const Text(
               'Ajusta el tamaño del texto de toda la app. '
+              'No hay límite superior: amplía todo lo que necesites. '
               'La preferencia se guarda automáticamente.',
             ),
             const SizedBox(height: 8),
@@ -108,9 +109,8 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(width: 12),
                   IconButton.filledTonal(
                     tooltip: 'Aumentar tamaño de fuente',
-                    onPressed: prefs.fontScale >= 2.0
-                        ? null
-                        : () => prefs.setFontScale(prefs.fontScale + 0.1),
+                    onPressed: () =>
+                        prefs.setFontScale(prefs.fontScale + 0.1),
                     icon: const Icon(Icons.add),
                   ),
                 ],

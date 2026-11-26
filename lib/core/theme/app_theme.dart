@@ -30,7 +30,7 @@ class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          // 👇 Botones azules con texto e icono blancos (contraste AA)
+          // Botones azules con texto e icono blancos (contraste AA)
           backgroundColor: Colors.blue.shade700,
           foregroundColor: Colors.white,
         ),

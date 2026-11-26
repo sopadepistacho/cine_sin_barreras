@@ -19,7 +19,7 @@ class CineSinBarrerasApp extends StatelessWidget {
             theme: AppTheme.base(prefs.colorMode),
             routerConfig: appRouter,
             builder: (context, child) {
-              // RNF-A05: escalado de texto global hasta 200%
+              // RNF-A05: escalado de texto global
               return MediaQuery(
                 data: MediaQuery.of(context).copyWith(
                   textScaler: TextScaler.linear(prefs.fontScale),
