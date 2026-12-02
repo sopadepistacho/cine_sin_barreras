@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.asset(
-                    'assets/images/gatosinfondo.png',
+                    'assets/images/Banner.png',
                     fit: BoxFit.cover,
                     width: double.infinity,
                     semanticLabel: 'Imagen promocional de la cartelera',
@@ -45,8 +45,15 @@ class HomeScreen extends StatelessWidget {
               const Text('Películas destacadas', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               const Text('Película Destacada #1'),
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
               const Text('Película Destacada #2'),
+              const SizedBox(height: 6),
+              const Text('Película Destacada #3'),
+              const SizedBox(height: 6),
+              const Text('Película Destacada #4'),
+              const SizedBox(height: 6),
+              const Text('Película Destacada #5'),
+              const SizedBox(height: 6),
               const Spacer(),
               const Card(
                 child: ListTile(

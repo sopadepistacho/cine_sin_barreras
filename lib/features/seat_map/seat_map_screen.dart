@@ -17,7 +17,6 @@ class SeatMapScreen extends StatefulWidget {
 class _SeatMapScreenState extends State<SeatMapScreen> {
   final _repo = SeatsRepository();
   late List<Seat> _seats;
-  double _scale = 1.0;
 
   @override
   void initState() {
@@ -63,7 +62,8 @@ class _SeatMapScreenState extends State<SeatMapScreen> {
     final prefs = context.watch<PreferencesService>();
     final palette = ColorModes.paletteFor(prefs.colorMode);
     final rows = _seats.map((s) => s.row).toSet().toList()..sort();
-    final selected = _seats.where((s) => s.status == SeatStatus.seleccionada).toList();
+    final selected =
+        _seats.where((s) => s.status == SeatStatus.seleccionada).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -85,7 +85,7 @@ class _SeatMapScreenState extends State<SeatMapScreen> {
               child: Wrap(
                 spacing: 16,
                 runSpacing: 8,
-                children: [
+                children: const [
                   _LegendItem(icon: Icons.event_seat_outlined, label: 'Libre'),
                   _LegendItem(icon: Icons.block, label: 'Ocupada'),
                   _LegendItem(icon: Icons.check_circle, label: 'Seleccionada'),
@@ -93,77 +93,63 @@ class _SeatMapScreenState extends State<SeatMapScreen> {
                 ],
               ),
             ),
-            // Controles de zoom (RNF-A07)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton.filledTonal(
-                  onPressed: () => setState(() => _scale = (_scale - 0.1).clamp(0.6, 1.6)),
-                  icon: const Icon(Icons.remove),
-                  tooltip: 'Alejar',
-                ),
-                const SizedBox(width: 12),
-                Text('${(_scale * 100).round()}%'),
-                const SizedBox(width: 12),
-                IconButton.filledTonal(
-                  onPressed: () => setState(() => _scale = (_scale + 0.1).clamp(0.6, 1.6)),
-                  icon: const Icon(Icons.add),
-                  tooltip: 'Acercar',
-                ),
-              ],
-            ),
             Expanded(
               child: SingleChildScrollView(
-                child: Transform.scale(
-                  scale: _scale,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      children: [
-                        for (final r in rows)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4),
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: _seats
-                                    .where((s) => s.row == r)
-                                    .map((s) => Padding(
-                                          padding: const EdgeInsets.all(4),
-                                          child: Semantics(
-                                            button: true,
-                                            selected: s.status == SeatStatus.seleccionada,
-                                            label: s.label,
-                                            child: InkWell(
-                                              onTap: s.status == SeatStatus.ocupada
-                                                  ? null
-                                                  : () => _toggleSeat(s),
-                                              child: Container(
-                                                width: 52,
-                                                height: 52,
-                                                decoration: BoxDecoration(
-                                                  color: _colorFor(s, palette),
-                                                  borderRadius: BorderRadius.circular(10),
-                                                  border: Border.all(
-                                                    color: s.status == SeatStatus.seleccionada
-                                                        ? Colors.black
-                                                        : Colors.transparent,
-                                                    width: 2,
-                                                  ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    children: [
+                      for (final r in rows)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: _seats
+                                  .where((s) => s.row == r)
+                                  .map((s) => Padding(
+                                        padding: const EdgeInsets.all(4),
+                                        child: Semantics(
+                                          button: true,
+                                          selected: s.status ==
+                                              SeatStatus.seleccionada,
+                                          label: s.label,
+                                          child: InkWell(
+                                            onTap: s.status ==
+                                                    SeatStatus.ocupada
+                                                ? null
+                                                : () => _toggleSeat(s),
+                                            child: Container(
+                                              width: 52,
+                                              height: 52,
+                                              decoration: BoxDecoration(
+                                                color: _colorFor(s, palette),
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                border: Border.all(
+                                                  color: s.status ==
+                                                          SeatStatus
+                                                              .seleccionada
+                                                      ? Colors.black
+                                                      : Colors.transparent,
+                                                  width: 2,
                                                 ),
-                                                child: Icon(_iconFor(s),
-                                                    color: Colors.white, size: 24),
+                                              ),
+                                              child: Icon(
+                                                _iconFor(s),
+                                                color: Colors.white,
+                                                size: 24,
                                               ),
                                             ),
                                           ),
-                                        ))
-                                    .toList(),
-                              ),
+                                        ),
+                                      ))
+                                  .toList(),
                             ),
                           ),
-                      ],
-                    ),
+                        ),
+                    ],
                   ),
                 ),
               ),

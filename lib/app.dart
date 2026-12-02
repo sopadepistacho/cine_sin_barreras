@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
-import 'core/theme/color_modes.dart';
 import 'core/services/preferences_service.dart';
 import 'routes/app_router.dart';
 
@@ -19,6 +18,15 @@ class CineSinBarrerasApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: AppTheme.base(prefs.colorMode),
             routerConfig: appRouter,
+            builder: (context, child) {
+              // RNF-A05: escalado de texto global
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: TextScaler.linear(prefs.fontScale),
+                ),
+                child: child!,
+              );
+            },
           );
         },
       ),

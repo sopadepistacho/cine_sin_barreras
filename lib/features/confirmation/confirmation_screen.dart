@@ -19,45 +19,60 @@ class _ConfirmationScreenState extends State<ConfirmationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Confirmación')),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Semantics(
-                liveRegion: true,
-                label: 'Compra completada. Recibirás la confirmación visual y por vibración.',
-                child: Column(
-                  children: [
-                    Icon(Icons.check_circle,
-                        size: 96, color: Theme.of(context).colorScheme.secondary),
-                    const SizedBox(height: 16),
-                    const Text(
-                      '¡Compra completada!',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Tus entradas se han reservado correctamente.\n'
-                      'Recibirás un correo con el resumen y las indicaciones de accesibilidad.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 16),
-                    ),
-                  ],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        context.go('/');
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Confirmación'),
+          automaticallyImplyLeading: false,
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  label:
+                      'Compra completada. Recibirás la confirmación visual y por vibración.',
+                  child: Column(
+                    children: [
+                      Icon(
+                        Icons.check_circle,
+                        size: 96,
+                        color: Theme.of(context).colorScheme.secondary,
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        '¡Compra completada!',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Tus entradas se han reservado correctamente.\n'
+                        'Recibirás un correo con el resumen y las indicaciones de accesibilidad.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 16),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 32),
-              AccessibleButton(
-                label: 'VOLVER AL INICIO',
-                icon: Icons.home,
-                onPressed: () => context.go('/'),
-              ),
-            ],
+                const SizedBox(height: 32),
+                AccessibleButton(
+                  label: 'VOLVER AL INICIO',
+                  icon: Icons.home,
+                  onPressed: () => context.go('/'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
